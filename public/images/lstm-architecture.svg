@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+  <rect width="480" height="270" fill="#f8f7f3"/>
+  <g fill="none" stroke="#314d40" stroke-width="2">
+    <path d="M220 72h39m-5-4 5 4-5 4m108 39v40m-4-5 4 5 4-5m-107 43h-39m5-4-5 4 5 4"/>
+  </g>
+  <g fill="#fff" stroke="#dcded7">
+    <rect x="23" y="29" width="197" height="86" rx="4"/>
+    <rect x="259" y="29" width="198" height="86" rx="4"/>
+    <rect x="259" y="155" width="198" height="86" rx="4"/>
+  </g>
+  <rect x="23" y="155" width="197" height="86" rx="4" fill="#314d40"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle">
+    <g fill="#202923" font-size="24" font-weight="600">
+      <text x="121" y="67">Token IDs</text>
+      <text x="358" y="67">Embedding</text>
+      <text x="358" y="193">LSTM</text>
+    </g>
+    <g fill="#59635d" font-size="19">
+      <text x="121" y="94">Context words</text>
+      <text x="358" y="94">64 dimensions</text>
+      <text x="358" y="220">64 units</text>
+    </g>
+    <text x="121" y="193" fill="#fff" font-size="24" font-weight="600">Dense output</text>
+    <text x="121" y="220" fill="#f8f7f3" font-size="18">Vocabulary scores</text>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+---
+import { education, languages, leadership } from "../content/profile";
+---
+
+<div class="grid border-t border-line py-10 sm:py-14 lg:grid-cols-3 lg:gap-6">
+  <section
+    id="education"
+    aria-labelledby="education-title"
+    class="scroll-mt-5 pb-7 lg:pb-0"
+  >
+    <h2 id="education-title" class="section-title mb-4">Education</h2>
+    <h3>{education.degree}</h3>
+    <p class="mt-1 text-sm text-muted">{education.university}</p>
+    <p class="mt-1 text-sm text-muted">{education.period}</p>
+    <p class="mt-4 text-xl font-semibold text-accent tabular-nums">
+      {education.cgpa}{" "}
+      <span class="text-sm font-medium">CGPA</span>
+    </p>
+    <p class="mt-2 max-w-prose text-sm text-muted">{education.foundations}</p>
+  </section>
+
+  <section
+    id="leadership"
+    aria-labelledby="leadership-title"
+    class="scroll-mt-5 border-t border-line py-7 lg:border-t-0 lg:border-l lg:py-0 lg:pl-6"
+  >
+    <h2 id="leadership-title" class="section-title mb-4">Leadership</h2>
+    <h3>{leadership.organization}</h3>
+    <p class="mt-1 font-medium text-accent">{leadership.role}</p>
+    <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted">
+      <li>{leadership.regiment}</li>
+      <li>{leadership.credential}</li>
+      <li>{leadership.camp}</li>
+      <li>{leadership.responsibilities}</li>
+    </ul>
+  </section>
+
+  <section
+    id="languages"
+    aria-labelledby="languages-title"
+    class="scroll-mt-5 border-t border-line pt-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6"
+  >
+    <h2 id="languages-title" class="section-title mb-4">Languages</h2>
+    <h3>English</h3>
+    <p class="mt-1 text-sm text-muted">
+      {languages.english.credential} · {languages.english.score} · {
+        languages.english.level
+      }
+    </p>
+    <dl class="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
+      {
+        languages.english.subscores.map(({ label, value }) => (
+          <div class="flex justify-between gap-x-1 border-b border-line py-1">
+            <dt>{label}</dt>
+            <dd class="font-medium tabular-nums">{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <h3 class="mt-4">German</h3>
+    <p class="mt-1 text-sm text-muted">
+      {languages.german.credential} · {languages.german.score} · <span lang="de"
+        >{languages.german.level}</span
+      >
+    </p>
+  </section>
+</div>

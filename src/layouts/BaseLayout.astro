@@ -1,0 +1,59 @@
+---
+import "../assets/theme.css";
+import Footer from "../components/Footer.astro";
+import Navigation from "../components/Navigation.astro";
+
+interface Props {
+  title?: string;
+  description: string;
+  cover?: { file: string; alt: string };
+}
+
+const { title, description, cover } = Astro.props;
+const pageTitle = title
+  ? `${title} | Vineet Trivedi`
+  : "Vineet Trivedi | Analytics";
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(
+  `${base}images/${cover?.file ?? "portfolio-preview.png"}`,
+  Astro.site,
+);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vineet Trivedi" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content={cover ? "1672" : "1200"} />
+    <meta property="og:image:height" content={cover ? "941" : "630"} />
+    <meta
+      property="og:image:alt"
+      content={cover?.alt ?? "Vineet Trivedi, Data & Analytics Professional"}
+    />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-40 focus:bg-surface focus:px-4 focus:py-3"
+    >
+      Skip to main content
+    </a>
+    <Navigation />
+    <main id="main-content" class="grow" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

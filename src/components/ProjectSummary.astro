@@ -1,0 +1,77 @@
+---
+import BenchmarkChart from "./BenchmarkChart.astro";
+
+interface Props {
+  title: string;
+  status: string;
+  problem: string;
+  methodology: string;
+  benchmark?: "place" | "language";
+  evidence?: string[];
+  href: string;
+  cover: { file: string; alt: string };
+}
+
+const {
+  title,
+  status,
+  problem,
+  methodology,
+  benchmark,
+  evidence,
+  href,
+  cover,
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<article
+  class="flex h-full min-w-0 flex-col gap-3 border border-line bg-surface p-5 lg:row-span-6 lg:grid lg:grid-rows-subgrid"
+>
+  <img
+    class="aspect-video w-full border border-line object-contain"
+    src={`${base}images/${cover.file}`}
+    alt={cover.alt}
+    width="1672"
+    height="941"
+    loading="lazy"
+    decoding="async"
+  />
+  <div>
+    <p class="section-label lg:min-h-8">{status}</p>
+    <h3 class="mt-2 text-xl tracking-tight">{title}</h3>
+  </div>
+  <p class="text-base leading-relaxed text-muted">{problem}</p>
+  <dl class="border-t border-line pt-3 text-sm leading-relaxed">
+    <dt class="font-semibold">Methodology</dt>
+    <dd class="mt-0.5 text-muted">{methodology}</dd>
+  </dl>
+  <div class="border-l-2 border-accent bg-accent/5 px-3 py-3">
+    {
+      benchmark ? (
+        <>
+          <BenchmarkChart project={benchmark} preview />
+          {benchmark === "place" && (
+            <p class="mt-2 text-sm text-muted">
+              The difference between semantic and hybrid retrieval is
+              inconclusive.
+            </p>
+          )}
+        </>
+      ) : (
+        <ul class="list-disc space-y-1 pl-4 text-sm">
+          {evidence?.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+  <a
+    class="text-link mt-auto w-fit text-sm lg:mt-0"
+    href={href}
+    aria-label={`Read case study: ${title}`}
+  >
+    Read case study <span aria-hidden="true">→</span>
+  </a>
+</article>

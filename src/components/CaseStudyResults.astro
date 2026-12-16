@@ -1,0 +1,68 @@
+---
+import {
+  languageBenchmark,
+  languageImpact,
+  placeBenchmark,
+} from "../content/benchmarks";
+import BenchmarkChart from "./BenchmarkChart.astro";
+import ResultsTable from "./ResultsTable.astro";
+
+interface Props {
+  project: "place" | "language";
+}
+
+const { project } = Astro.props;
+---
+
+<section aria-labelledby="results-title" class="case-section">
+  <h2 id="results-title">Results</h2>
+  {
+    project === "place" ? (
+      <>
+        <p>
+          NDCG@5 measures how well the first five results rank graded relevance
+          judgments. It gives more weight to relevant results near the top and
+          normalizes the score to a scale from zero to one.
+        </p>
+        <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <BenchmarkChart project="place" />
+          <ResultsTable
+            caption="NDCG@5 by retrieval method"
+            rowHeading="Method"
+            columns={[
+              `Public · ${placeBenchmark.publicQueries} queries`,
+              `Historical · ${placeBenchmark.historicalQueries} queries`,
+            ]}
+            rows={placeBenchmark.rows.map((row) => ({
+              label: row.label,
+              values: [row.public.toFixed(3), row.historical.toFixed(3)],
+            }))}
+          />
+        </div>
+      </>
+    ) : (
+      <>
+        <p>
+          Compared with the smoothed bigram, the LSTM reduced test perplexity by{" "}
+          {languageImpact.perplexityReduction}%, increased top-1 accuracy by{" "}
+          {languageImpact.top1Gain} percentage points, and reduced top-5
+          accuracy by {languageImpact.top5Decline} percentage points.
+        </p>
+        <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <BenchmarkChart project="language" />
+          <ResultsTable
+            caption="Accuracy on held-out test windows"
+            rowHeading="Model"
+            columns={["Top-1 accuracy", "Top-5 accuracy"]}
+            rows={[languageBenchmark.baseline, languageBenchmark.lstm].map(
+              ({ label, top1, top5 }) => ({
+                label,
+                values: [`${top1.toFixed(2)}%`, `${top5.toFixed(2)}%`],
+              }),
+            )}
+          />
+        </div>
+      </>
+    )
+  }
+</section>

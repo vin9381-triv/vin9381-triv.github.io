@@ -1,0 +1,10 @@
+.astro/
+dist/
+.agents/
+.aws/
+.claude/
+.codex/
+.project-memory/
+package-lock.json
+
+incoming-assets/

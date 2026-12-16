@@ -1,0 +1,17 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-title`}
+  class="scroll-mt-5 border-t border-line py-10 sm:py-14"
+>
+  <h2 id={`${id}-title`} class="section-title mb-5 sm:mb-7">{title}</h2>
+  <slot />
+</section>

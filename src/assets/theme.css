@@ -1,0 +1,78 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/playfair-display";
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f8f7f3;
+  --color-surface: #ffffff;
+  --color-ink: #202923;
+  --color-accent: #314d40;
+  --color-muted: #59635d;
+  --color-line: #dcded7;
+  --font-serif: "Playfair Display Variable", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: calc(var(--site-header-height, 8rem) + 0.75rem);
+  }
+
+  body {
+    @apply bg-canvas font-sans text-[1.0625rem] leading-[1.65] text-ink;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply leading-tight font-semibold;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-2 font-medium text-accent underline decoration-2 underline-offset-4;
+  }
+}
+
+@layer components {
+  .section-title {
+    @apply text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold tracking-wider text-accent uppercase;
+  }
+
+  .action-link {
+    @apply inline-flex min-h-11 items-center justify-center border border-accent bg-accent px-4 py-2 text-sm font-semibold text-surface hover:border-ink hover:bg-ink;
+  }
+
+  .case-prose > h2,
+  .case-section > h2 {
+    @apply mt-8 mb-3 text-xl font-semibold tracking-tight sm:mt-10 sm:text-2xl;
+  }
+
+  .case-prose a:not(.action-link) {
+    @apply break-words font-medium text-accent underline underline-offset-4;
+  }
+
+  .case-prose > p,
+  .case-section > p {
+    @apply mb-4 max-w-[72ch] text-muted;
+  }
+
+  .case-prose > ul {
+    @apply mb-4 max-w-[72ch] list-disc space-y-2 pl-5 text-muted;
+  }
+}

@@ -1,0 +1,33 @@
+---
+import { research } from "../content/research";
+---
+
+<figure class="my-7">
+  <figcaption class="mb-3 font-semibold">Analytical workflow</figcaption>
+  <ol role="list" class="grid gap-5 md:grid-cols-3 md:gap-6">
+    {
+      research.stages.map(({ label, steps }, index) => (
+        <li class="relative border-t-2 border-accent bg-surface p-4">
+          <p class="mb-2 font-semibold">
+            <span class="mr-1.5 text-accent">{index + 1}.</span>
+            {label}
+          </p>
+          <ol class="list-decimal space-y-2 pl-4 text-sm text-muted">
+            {steps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+          {index < research.stages.length - 1 && (
+            <span
+              aria-hidden="true"
+              class="absolute -bottom-5 left-4 text-accent md:top-4 md:-right-6 md:bottom-auto md:left-auto md:w-6 md:text-center"
+            >
+              <span class="md:hidden">↓</span>
+              <span class="hidden md:inline">→</span>
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</figure>

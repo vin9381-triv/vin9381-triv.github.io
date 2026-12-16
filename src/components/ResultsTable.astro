@@ -1,0 +1,54 @@
+---
+interface Props {
+  caption: string;
+  rowHeading: string;
+  columns: string[];
+  rows: { label: string; values: (string | number)[] }[];
+}
+
+const { caption, rowHeading, columns, rows } = Astro.props;
+
+for (const { label, values } of rows) {
+  if (values.length !== columns.length)
+    throw new TypeError(`Unexpected column count for ${label}`);
+}
+---
+
+<div
+  class="min-w-0 overflow-x-auto"
+  role="region"
+  aria-label={caption}
+  tabindex="0"
+>
+  <table class="w-full border-collapse text-left text-sm">
+    <caption class="pb-2 text-left font-semibold">
+      {caption}
+    </caption>
+    <thead class="border-y border-line bg-surface">
+      <tr>
+        <th scope="col" class="px-3 py-2">{rowHeading}</th>
+        {
+          columns.map((column) => (
+            <th scope="col" class="px-3 py-2">
+              {column}
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-line border-b border-line">
+      {
+        rows.map(({ label, values }) => (
+          <tr>
+            <th scope="row" class="px-3 py-2 font-medium">
+              {label}
+            </th>
+            {values.map((value) => (
+              <td class="px-3 py-2 tabular-nums">{value}</td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

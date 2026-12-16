@@ -1,0 +1,65 @@
+---
+import ExperienceEntry from "../components/ExperienceEntry.astro";
+import ProfileSection from "../components/ProfileSection.astro";
+import Qualifications from "../components/Qualifications.astro";
+import { competencies, experience, profile } from "../content/profile";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const home = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="Résumé"
+  description="Professional résumé for Vineet Trivedi, Analyst II – Consulting at Numerator (Kantar)."
+>
+  <header class="border-b border-line bg-surface">
+    <div class="page-container py-7 sm:py-10">
+      <a class="text-link mb-2 text-sm" href={home}
+        ><span aria-hidden="true">←</span> Portfolio homepage</a
+      >
+      <h1 class="text-3xl tracking-tight sm:text-5xl">
+        {profile.name}
+        <span class="font-normal">· Résumé</span>
+      </h1>
+      <p class="mt-3 font-medium text-accent">
+        {profile.role} · {profile.employer}
+      </p>
+      <p class="mt-3 max-w-[70ch] text-muted">{profile.introduction}</p>
+      <div class="mt-3 flex flex-wrap gap-x-5">
+        <a
+          class="action-link"
+          href={`${home}vineet-trivedi-resume.pdf`}
+          download>Download Résumé (PDF)</a
+        >
+        <a class="text-link text-sm break-all" href={`mailto:${profile.email}`}
+          >{profile.email}</a
+        >
+        <a class="text-link text-sm" href={profile.linkedin}>LinkedIn</a>
+        <a class="text-link text-sm" href={profile.github}>GitHub</a>
+        <a class="text-link text-sm" href={`${home}#projects`}>Selected work</a>
+      </div>
+    </div>
+  </header>
+  <div class="page-container">
+    <ProfileSection id="experience" title="Professional experience">
+      <div class="grid gap-4">
+        {experience.map((entry) => <ExperienceEntry {...entry} />)}
+      </div>
+      <a class="text-link mt-3 text-sm" href={`${home}#commercial-impact-title`}
+        >Selected commercial impact</a
+      >
+    </ProfileSection>
+    <Qualifications />
+    <ProfileSection id="competencies" title="Analytical competencies">
+      <ul class="max-w-[75ch] list-disc space-y-2 pl-5 text-sm text-muted">
+        {
+          competencies.map(({ title, skills }) => (
+            <li>
+              <strong class="font-semibold text-ink">{title}.</strong> {skills}.
+            </li>
+          ))
+        }
+      </ul>
+    </ProfileSection>
+  </div>
+</BaseLayout>

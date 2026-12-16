@@ -1,0 +1,29 @@
+---
+interface Props {
+  metrics: { label: string; value: number; suffix?: string }[];
+}
+
+const { metrics } = Astro.props;
+const format = new Intl.NumberFormat("en", { maximumSignificantDigits: 21 });
+
+for (const { label, value } of metrics) {
+  if (!Number.isFinite(value))
+    throw new TypeError(`Invalid metric value for ${label}`);
+}
+---
+
+{
+  metrics.length > 0 && (
+    <dl class="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-[repeat(auto-fit,minmax(5rem,1fr))]">
+      {metrics.map(({ label, value, suffix }) => (
+        <div class="flex flex-col gap-1 border-t border-line pt-3">
+          <dt class="order-last text-sm leading-snug text-muted">{label}</dt>
+          <dd class="text-2xl font-semibold tracking-tight text-accent tabular-nums sm:text-3xl">
+            {format.format(value)}
+            {suffix}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}

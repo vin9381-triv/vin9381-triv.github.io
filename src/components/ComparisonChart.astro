@@ -1,0 +1,101 @@
+---
+interface Props {
+  caption: string;
+  axisLabel: string;
+  axisMax?: number;
+  digits?: number;
+  series: { label: string; value: number }[];
+}
+
+const { caption, axisLabel, axisMax, digits, series } = Astro.props;
+const format = new Intl.NumberFormat("en", {
+  minimumFractionDigits: digits,
+  maximumFractionDigits: digits ?? 6,
+});
+const formatTick = new Intl.NumberFormat("en");
+let min = 0;
+let max = 0;
+
+for (const { label, value } of series) {
+  if (!Number.isFinite(value))
+    throw new TypeError(`Invalid chart value for ${label}`);
+  min = Math.min(min, value);
+  max = Math.max(max, value);
+}
+
+if (axisMax !== undefined) {
+  if (!Number.isFinite(axisMax) || axisMax <= 0 || min < 0 || max > axisMax) {
+    throw new RangeError(
+      "Chart values must fit the specified zero-based scale",
+    );
+  }
+  max = axisMax;
+}
+
+const magnitude = Math.max(-min, max) || 1;
+const span = max / magnitude - min / magnitude || 1;
+const position = (value: number) =>
+  (100 * (value / magnitude - min / magnitude)) / span;
+const zero = position(0);
+---
+
+<figure class="min-w-0">
+  <figcaption class="text-base leading-snug font-semibold">
+    {caption}
+  </figcaption>
+  {
+    series.length > 0 ? (
+      <>
+        <p class="mt-1 text-sm text-muted">
+          {axisLabel}{" "}
+          <span>
+            (
+            {min === max
+              ? formatTick.format(min)
+              : `${formatTick.format(min)} to ${formatTick.format(max)}`}
+            )
+          </span>
+        </p>
+        <ul role="list" class="mt-4 grid gap-3">
+          {series.map(({ label, value }) => {
+            const end = position(value);
+            return (
+              <li class="grid gap-1 text-sm">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <span class="min-w-0">{label}</span>
+                  <span class="font-semibold text-accent tabular-nums">
+                    {format.format(value)}
+                  </span>
+                </div>
+                <div
+                  aria-hidden="true"
+                  class="relative h-2.5 overflow-hidden bg-line"
+                >
+                  <span
+                    class="absolute inset-y-0 bg-accent"
+                    style={`left:${Math.min(zero, end)}%;width:${Math.abs(end - zero)}%`}
+                  />
+                  <span
+                    class="absolute inset-y-0 border-l border-ink"
+                    style={`left:${zero}%`}
+                  />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        {min !== max && (
+          <div
+            aria-hidden="true"
+            class="mt-1 flex flex-wrap justify-between gap-x-4 text-xs text-muted tabular-nums"
+          >
+            <span>{formatTick.format(min)}</span>
+            <span>{formatTick.format(max)}</span>
+          </div>
+        )}
+      </>
+    ) : (
+      <p class="mt-1 text-sm text-muted">No values available.</p>
+    )
+  }
+</figure>

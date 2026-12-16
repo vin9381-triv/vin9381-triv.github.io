@@ -1,0 +1,52 @@
+---
+import { languageBenchmark, placeBenchmark } from "../content/benchmarks";
+import ComparisonChart from "./ComparisonChart.astro";
+
+interface Props {
+  project: "place" | "language";
+  preview?: boolean;
+}
+
+const { project, preview = false } = Astro.props;
+const featuredMethods = [
+  "Legacy baseline",
+  "Semantic retrieval",
+  "Hybrid retrieval",
+];
+const placeRows = preview
+  ? placeBenchmark.rows.filter(({ label }) => featuredMethods.includes(label))
+  : placeBenchmark.rows;
+---
+
+{
+  project === "place" ? (
+    <ComparisonChart
+      caption={
+        preview
+          ? `Provisional ${placeBenchmark.publicQueries}-query offline benchmark`
+          : `Place Recommender · provisional public ${placeBenchmark.publicQueries}-query offline benchmark`
+      }
+      axisLabel={preview ? "Selected methods · NDCG@5" : "NDCG@5"}
+      axisMax={1}
+      digits={3}
+      series={placeRows.map(({ label, public: value }) => ({
+        label,
+        value,
+      }))}
+    />
+  ) : (
+    <ComparisonChart
+      caption={
+        preview
+          ? "Held-out test perplexity"
+          : "Bigram and LSTM perplexity on held-out stories"
+      }
+      axisLabel="Test perplexity · lower is better"
+      axisMax={350}
+      digits={2}
+      series={[languageBenchmark.baseline, languageBenchmark.lstm].map(
+        ({ label, perplexity }) => ({ label, value: perplexity }),
+      )}
+    />
+  )
+}
